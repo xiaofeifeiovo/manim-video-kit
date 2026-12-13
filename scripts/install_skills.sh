@@ -11,8 +11,8 @@ usage() {
 Usage: bash scripts/install_skills.sh [options]
 
 Install pinned third-party AI agent skills listed in skills-lock.json into .claude/skills/.
-Bundled first-party skills (qwen-tts-voiceover, video-bgm-mix, bilibili-publish,
-youtube-publish) are preserved and symlinked into .agents/skills/.
+Bundled first-party skills (manim-video-workflow, qwen-tts-voiceover, video-bgm-mix,
+bilibili-publish, youtube-publish) are preserved and symlinked into .agents/skills/.
 
 Options:
   --profile manim       Install Manim + YouTube packaging skills (default, lightweight)
@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory(prefix="manim-kit-skills-") as tmp:
 # Ensure symlinks for first-party core skills exist in .agents/skills/
 agents_skills = repo_root / ".agents" / "skills"
 agents_skills.mkdir(parents=True, exist_ok=True)
-for core in ("qwen-tts-voiceover", "video-bgm-mix", "bilibili-publish", "youtube-publish"):
+for core in ("manim-video-workflow", "qwen-tts-voiceover", "video-bgm-mix", "bilibili-publish", "youtube-publish"):
     link = agents_skills / core
     rel_target = Path("../../.claude/skills") / core
     if link.is_symlink() or link.exists():

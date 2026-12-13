@@ -116,7 +116,7 @@ fi
 
 echo
 echo "5. Skills"
-for s in qwen-tts-voiceover video-bgm-mix bilibili-publish youtube-publish; do
+for s in manim-video-workflow qwen-tts-voiceover video-bgm-mix bilibili-publish youtube-publish; do
   if [[ -f "$REPO_ROOT/.claude/skills/$s/SKILL.md" ]]; then
     ok "Core skill present: $s"
   else

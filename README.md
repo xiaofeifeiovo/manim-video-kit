@@ -38,7 +38,8 @@ manim-video-kit/
 │   ├── install_skills.sh             # 按 skills-lock.json 拉取第三方 Skill 并维护 .agents/skills 软链
 │   ├── new_project.sh                # 从模板脚手架新建纯 ASCII 路径的 Manim 工程
 │   └── doctor.sh                     # 一键体检（Python/Manim/FFmpeg/TeX/rsvg/字体/凭证/Skill）
-├── .claude/skills/                   # 4 个内置自研核心 Skill（软链至 .agents/skills/）
+├── .claude/skills/                   # 5 个内置自研核心 Skill（软链至 .agents/skills/）
+│   ├── manim-video-workflow/         # 按需编排 6 阶段工作流（只执行用户要求的阶段）
 │   ├── qwen-tts-voiceover/           # 百炼 TTS + 字级时间戳 + 双 ASR 回听
 │   ├── video-bgm-mix/                # 侧链 BGM 混音与抽听验证
 │   ├── bilibili-publish/             # B 站元信息规范、离线预检与 biliup 投稿
