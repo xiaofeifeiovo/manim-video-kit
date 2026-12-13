@@ -14,6 +14,12 @@
       "source": "awesome-skills/manim-skill",
       "sourceType": "github"
     },
+    "manim-3b1b": {
+      "commit": "fd9bf9c69ac33519acc00dc7faa21bd14b241e54",
+      "skillPath": "src/three_b1b/skill/SKILL.md",
+      "source": "AmitSubhash/3brown1blue",
+      "sourceType": "github"
+    },
     "manim-composer": {
       "commit": "cef045011722d285692e3381d12d4d637da56e18",
       "computedHash": "e6d151341a7be977e3fd41234bf75f7521da4dd2d9029f7a47de645ca94b3669",

@@ -58,6 +58,7 @@ force = bool(int(sys.argv[4]))
 
 MANIM_PROFILE = {
     "manim",
+    "manim-3b1b",
     "manim-composer",
     "manimce-best-practices",
     "youtube",

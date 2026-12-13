@@ -15,7 +15,7 @@
     ```
   - **严禁移动或破坏**已创建的 `.conda/` 目录（内部脚本 shebang 绑定了绝对路径）。
 - **LaTeX 路径注意**：Manim 构建工程目录统一放在纯 ASCII 路径下（`projects/<ascii_slug>/`，可用 `bash scripts/new_project.sh` 生成），避免中文或空格路径触发 `latex`/`dvisvgm` 异常；最终成片、字幕、封面和投稿配置文件导出到对应主题目录的 `output/`。
-- **相关 Skills**：制作动画前查阅 `.claude/skills/` 下的 `manim`、`manim-composer`、`manimce-best-practices`（按需通过 `bash scripts/install_skills.sh` 安装）；TTS 配音统一使用 `qwen-tts-voiceover`，成片配乐使用 `video-bgm-mix`，B 站投稿使用 `bilibili-publish`，YouTube 投稿使用 `youtube-publish`。
+- **相关 Skills**：制作动画前查阅 `.claude/skills/` 下的 `manim`、`manim-3b1b`、`manim-composer`、`manimce-best-practices`（按需通过 `bash scripts/install_skills.sh` 安装）；TTS 配音统一使用 `qwen-tts-voiceover`，成片配乐使用 `video-bgm-mix`，B 站投稿使用 `bilibili-publish`，YouTube 投稿使用 `youtube-publish`。
 
 ---
 

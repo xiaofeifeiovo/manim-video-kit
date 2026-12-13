@@ -123,7 +123,7 @@ for s in qwen-tts-voiceover video-bgm-mix bilibili-publish youtube-publish; do
     fail "Core skill missing: $s"
   fi
 done
-for s in manim manim-composer manimce-best-practices youtube; do
+for s in manim manim-3b1b manim-composer manimce-best-practices youtube; do
   if [[ -f "$REPO_ROOT/.claude/skills/$s/SKILL.md" ]]; then
     ok "Third-party skill installed: $s"
   else
