@@ -82,9 +82,9 @@ chmod 600 ~/.config/biliup/cookies.json
 
 ---
 
-## 5. 阿里云百炼 DashScope API Key（TTS + 双 ASR）
+## 5. 阿里云百炼 DashScope API Key（TTS + ASR）
 
-`qwen-tts-voiceover` 调用阿里云百炼的 `qwen-audio-3.1-tts-plus`、`fun-asr-realtime`、`paraformer-realtime-v2`。
+`qwen-tts-voiceover` 调用阿里云百炼的 `qwen-audio-3.1-tts-plus` 与 `qwen-audio-3.1-asr-flash`。
 
 凭证读取优先级：
 1. CLI 显式 `--api-key`

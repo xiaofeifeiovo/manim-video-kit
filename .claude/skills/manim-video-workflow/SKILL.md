@@ -51,13 +51,13 @@ description: >-
   - `say`（TTS 念法）：与 `sub` 等量的 `|` 切分，用 `{c0}`、`{c1}` 等标记动画锚点；公式改写为无歧义自然中文，**严禁**出现 `字母 x 字母`（会被误读为“乘/叉”）。
 - **执行**：运行 `python script/narration.py` 导出 `口播文案.md`（需要完整分镜规划时调用 `manim-composer`）。
 
-### 阶段 2：Audio-First 配音、时间轴锁定与双 ASR 质检
+### 阶段 2：Audio-First 配音、时间轴锁定与 ASR 质检
 
 - **调用 Skill**：[`qwen-tts-voiceover`](../qwen-tts-voiceover/SKILL.md)（正式成片统一用 `qwen-audio-3.1-tts-plus` / `xunanchuan_v3.1` / 48 kHz 无损 PCM→WAV；不用 `edge-tts` 替代正式配音）。
 - **执行**：
   1. `python src/tts_build.py`：静态 Lint → MD5 缓存批量合成 → DashScope `words` 字符级对齐与 10 ms RMS 起音校准 → 每章补齐 30 fps 整帧 → 2-pass linear `loudnorm` 标准化至 **`-16.0 LUFS`（TP ≤ `-1.5 dBTP`）**；
-  2. `python src/asr_check.py`：调用 `fun-asr-realtime` 与 `paraformer-realtime-v2` 双模型回听，排查公式与多音字误读（局部改词可用 `python src/asr_check.py S01_Scene/b1` 单独复检）。
-- **门禁**：对齐 100% 命中、双 ASR 报告 0 未解决误读后，再进入阶段 3。
+  2. `python src/asr_check.py`：默认调用 `qwen-audio-3.1-asr-flash`（Base64 直传、无提示词）回听，输出逐字 CER 与错/漏/多字定位，排查公式与多音字误读（局部改词可用 `python src/asr_check.py S01_Scene/b1` 单独复检）。
+- **门禁**：对齐 100% 命中、ASR 报告 0 未解决误读后，再进入阶段 3。
 - **产物**：`build/timing.json`、`audio/full_narration_master.wav`、`audio/full_narration.srt`、`audio/manifest.json`、`build/check/asr_report.md`。
 
 ### 阶段 3：锚点驱动的 ManimCE 1080p/30fps 分章渲染

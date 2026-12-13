@@ -24,7 +24,7 @@
 - **端到端或跨阶段制作**：使用 [`manim-video-workflow`](./.claude/skills/manim-video-workflow/SKILL.md)——**严格按用户提示词执行对应阶段，不强制跑完全流程**（例如用户只要求生成视频、未提投稿时，交付验收版成片即止；完整参考亦见 [`docs/workflow.md`](./docs/workflow.md)）。
 - **单环节专用 Skills**（内置 5 个核心 Skill 均在 `.agents/skills/` 建有软链）：
   - **动画策划与实现**：`.claude/skills/` 下的 `manim-composer`、`manim-3b1b`、`manim`、`manimce-best-practices`（按需通过 `bash scripts/install_skills.sh` 安装）
-  - **TTS 配音与双 ASR 回听**：[`qwen-tts-voiceover`](./.claude/skills/qwen-tts-voiceover/SKILL.md)
+  - **TTS 配音与 ASR 回听**：[`qwen-tts-voiceover`](./.claude/skills/qwen-tts-voiceover/SKILL.md)
   - **背景音乐混音**：[`video-bgm-mix`](./.claude/skills/video-bgm-mix/SKILL.md)
   - **标题与封面包装**：`.claude/skills/youtube`（`seo.md`、`thumbnail.md`、`thumbnail-ctr-guide.md`）
   - **B 站投稿**：[`bilibili-publish`](./.claude/skills/bilibili-publish/SKILL.md)

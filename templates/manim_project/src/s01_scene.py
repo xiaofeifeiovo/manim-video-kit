@@ -17,7 +17,7 @@ class S01_Scene(Film):
 
         left = box("屏幕字幕 sub：标准数学符号", -3.1, -1.45, w=5.4, h=0.95, c=SKY, size=23)
         right = box("口播念法 say：自然中文读法", 3.1, -1.45, w=5.4, h=0.95, c=TEAL, size=23)
-        note = txt("双 ASR 回听校验（Fun-ASR + Paraformer）保障 0 误读", 0, -2.45, 22, MUTED, 11.5)
+        note = txt("Qwen ASR 回听校验（qwen-audio-3.1-asr-flash）保障 0 误读", 0, -2.45, 22, MUTED, 11.5)
 
         self.at(2, 0, FadeIn(left, shift=UP * 0.1), d=0.6)
         self.at(2, 1, FadeIn(right, shift=UP * 0.1), d=0.6)

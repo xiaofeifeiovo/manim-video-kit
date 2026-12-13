@@ -2,14 +2,14 @@
 
 一套面向**数学、数学物理与深度学习硬核科普**的 **Audio-First（音频驱动）ManimCE 视频制作与双平台投稿流水线**。
 
-核心理念：以 Markdown 笔记为起点，**先合成播音级配音并提取字级时间戳 → 双 ASR 回听排错 → 按词级锚点精准驱动 ManimCE 1080p/30fps 动画 → 自动完成色彩修正、硬字幕字体路由烧录与侧链 BGM 混音 → 离线预检并安全投稿至 B 站与 YouTube**。
+核心理念：以 Markdown 笔记为起点，**先合成播音级配音并提取字级时间戳 → Qwen ASR 回听排错 → 按词级锚点精准驱动 ManimCE 1080p/30fps 动画 → 自动完成色彩修正、硬字幕字体路由烧录与侧链 BGM 混音 → 离线预检并安全投稿至 B 站与 YouTube**。
 
 ---
 
 ## 核心特性
 
 - **Audio-First 帧级对拍**：基于阿里云百炼 `qwen-audio-3.1-tts-plus` 获取 48 kHz 无损人声与原生字级时间戳，叠加 10 ms RMS 能量起音校准，输出锁定的 `timing.json`，Manim 场景通过 `self.at(beat, anchor, ...)` 精准对拍，并做全片精确帧数断言（`SYNC` / `DELAY` / `LIMIT`）。
-- **字幕层与念法层分离 + 双 ASR 质检**：屏幕字幕保留标准数学符号（`Gₗ(xₗ)`、`√dₖ`），TTS 念法写自然中文，规避「字母 `x` 字母」被误读成“乘/叉”等声学陷阱；使用 `fun-asr-realtime` 与 `paraformer-realtime-v2` 双模型回听复核。
+- **字幕层与念法层分离 + Qwen ASR 质检**：屏幕字幕保留标准数学符号（`Gₗ(xₗ)`、`√dₖ`），TTS 念法写自然中文，规避「字母 `x` 字母」被误读成“乘/叉”等声学陷阱；使用 `qwen-audio-3.1-asr-flash`（Base64 直传、无提示词）回听复核，输出逐字 CER 与错/漏/多字定位。
 - **广播级成片后处理**：
   - 自动修正 Manim/PyAV 未标注的 BT.601 → **BT.709** 色彩矩阵，杜绝色偏；
   - ASS 烧录字幕内置字符级字体路由（`Noto Sans CJK SC` + `Noto Sans` + `DejaVu Sans`），解决数学下标、`√`、`−` 缺字或全角变形，并逐帧校验字幕区与上方图形无重叠；
@@ -40,7 +40,7 @@ manim-video-kit/
 │   └── doctor.sh                     # 一键体检（Python/Manim/FFmpeg/TeX/rsvg/字体/凭证/Skill）
 ├── .claude/skills/                   # 5 个内置自研核心 Skill（软链至 .agents/skills/）
 │   ├── manim-video-workflow/         # 按需编排 6 阶段工作流（只执行用户要求的阶段）
-│   ├── qwen-tts-voiceover/           # 百炼 TTS + 字级时间戳 + 双 ASR 回听
+│   ├── qwen-tts-voiceover/           # 百炼 TTS + 字级时间戳 + Qwen ASR 回听
 │   ├── video-bgm-mix/                # 侧链 BGM 混音与抽听验证
 │   ├── bilibili-publish/             # B 站元信息规范、离线预检与 biliup 投稿
 │   └── youtube-publish/              # YouTube 离线预检与 vidIQ MCP 发布
@@ -75,7 +75,7 @@ bash scripts/doctor.sh
 
 ### 2. 配置凭证与曲库（均保存在仓库之外）
 
-- **阿里云百炼 DashScope API Key**（用于 Qwen TTS 与双 ASR）：
+- **阿里云百炼 DashScope API Key**（用于 Qwen TTS 与 ASR）：
   ```bash
   mkdir -p ~/.config/dashscope && chmod 700 ~/.config/dashscope
   # 将 API Key 写入 ~/.config/dashscope/api_key 并锁定权限 600，或导出环境变量 DASHSCOPE_API_KEY
@@ -90,7 +90,7 @@ bash scripts/doctor.sh
 # 1. 新建纯 ASCII 工程目录（如 projects/my_first_video/）
 bash scripts/new_project.sh my_first_video "我的第一个科普视频" "topics/my_first_video"
 
-# 2. 编辑口播脚本并生成配音、时间轴与双 ASR 报告
+# 2. 编辑口播脚本并生成配音、时间轴与 ASR 报告
 cd projects/my_first_video
 python script/narration.py
 python src/tts_build.py

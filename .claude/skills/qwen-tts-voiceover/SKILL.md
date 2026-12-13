@@ -4,13 +4,13 @@ description: >-
   Generate broadcast-grade Chinese/bilingual voiceover audio and native word-level
   timestamps using Alibaba Cloud DashScope qwen-audio-3.1-tts-plus (default calm male
   voice xunanchuan_v3.1), with lossless 48 kHz PCM-to-WAV packaging, MD5 beat caching,
-  silence trimming, -16 LUFS loudnorm, and dual-ASR pronunciation auditing. Use whenever
+  silence trimming, -16 LUFS loudnorm, and Qwen ASR pronunciation auditing. Use whenever
   generating, replacing, or auditing TTS narration for explainer videos.
 ---
 
 # Qwen TTS Voiceover Skill
 
-基于阿里云百炼（DashScope）**`qwen-audio-3.1-tts-plus`** 旗舰语音合成模型，为科普动画视频提供播音级中文/中英混读配音、原生字级时间戳（驱动 Audio-First 动画与字幕精确对拍），以及双 ASR 回听发音质检。
+基于阿里云百炼（DashScope）**`qwen-audio-3.1-tts-plus`** 旗舰语音合成模型，为科普动画视频提供播音级中文/中英混读配音、原生字级时间戳（驱动 Audio-First 动画与字幕精确对拍），以及基于 `qwen-audio-3.1-asr-flash` 的 ASR 回听发音质检。
 
 ## 适用时机
 
@@ -123,14 +123,14 @@ synthesize_beat(
    - DashScope WebSocket 流式 `wav` 头部会写入约 2 GB 的占位长度，导致标准 WAV 解析异常；本技能脚本已统一请求无损 `format="pcm"` 并通过 `wave` 写标准 RIFF 头，切勿绕过。
 3. **字级时间戳健壮对齐 + 能量起音校准**：
    - DashScope 返回的 `words` token 会黏连标点（`"，叫"`）、吞连字符（`"Post-LN"`）或拆英文词；在 `tts_build.py` 中应把 `clean` 与 `words` 均做 NFKC 去空白去标点归一化后单调对齐（确保 100% 字符命中），并对带前导停顿的锚点用 10 ms RMS 能量阈值向前校准到实际发声起点。
-4. **双 ASR 发音回听质检（含公式视频必跑）**：
-   - 使用 `scripts/asr_audit.py` 调用 `fun-asr-realtime` 与 `paraformer-realtime-v2` 对含公式的分拍 WAV 或 `beats_timing.json` 做自动回听，拦截任何多余的「乘 / 乘以 / × / 叉」误读：
+4. **ASR 发音回听质检（含公式视频必跑）**：
+   - 使用 `scripts/asr_audit.py` 默认调用 **`qwen-audio-3.1-asr-flash`**（本地 WAV 转为 16 kHz 单声道后 Base64 直传，携带 `format="wav"`、`sample_rate=16000` 及 `asr_options={"enable_itn": False}` 且不传上下文提示以防 LLM 脑补纠错；数字/符号书写差异由本地归一化消除）：除拦截多余的「乘 / 乘以 / × / 叉」外，还输出逐字 Levenshtein **CER（错/漏/多字定位 + 上下文片段）**；如需多模型交叉核验可自行传 `--models`：
    ```bash
    # 检查 batch 产出的 beats_timing.json（或 Manim 的 build/timing.json）
    python3 "$ASR_SCRIPT" --timing ./audio_out/beats_timing.json --out ./asr_audit.json
 
-   # 或直接抽检单个或多个 WAV 文件
-   python3 "$ASR_SCRIPT" --wav ./beat1.wav ./beat2.wav
+   # 直接抽检单个 WAV 并对比预期文本（可调 --cer-threshold）
+   python3 "$ASR_SCRIPT" --wav ./beat1.wav --say "把残差块拆开就会发现"
    ```
 5. **整轨响度与并发控制**：
    - 批量并发保持 `--workers 3`（不超过 4），充分利用 MD5 缓存避免重复计费；

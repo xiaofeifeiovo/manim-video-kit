@@ -7,7 +7,7 @@
    │
    ▼  [阶段 1] 拆拍 & 字幕/念法分离 (script/narration.py → 口播文案.md)
    │
-   ▼  [阶段 2] Qwen TTS 合成 + 字级时间戳对齐 + 双 ASR 回听 (tts_build.py → asr_check.py)
+   ▼  [阶段 2] Qwen TTS 合成 + 字级时间戳对齐 + Qwen ASR 回听 (tts_build.py → asr_check.py)
    │           产出锁定资产: build/timing.json + full_narration_master.wav (-16 LUFS) + .srt
    │
    ▼  [阶段 3] ManimCE 锚点驱动分章渲染 (base.py + s00..s0N + run.sh)
@@ -36,7 +36,7 @@
 
 ---
 
-## 阶段 2：Audio-First 配音与双 ASR 发音回听
+## 阶段 2：Audio-First 配音与 ASR 发音回听
 
 ```bash
 python src/tts_build.py
@@ -47,7 +47,7 @@ python src/asr_check.py
 - **分拍合成与 MD5 缓存**：经 DashScope WebSocket 请求无损 48 kHz `pcm`（由 `wave` 封装标准 WAV，避开流式 WAV 2 GB 占位头问题）与原生 `words` 时间戳，缓存于 `audio/beats/<ch>_<beat>_<md5>.wav`。
 - **字符级对齐 + 起音校准**：归一化文本后以 `difflib` 单调对齐（要求 100% 字符命中），并对带前导标点的 token 做 10 ms RMS 能量搜索，把锚点精准校准到真实发声起点。
 - **帧网格对齐与人声母带**：每章静音尾部补齐至 30 fps 整帧（1600 samples/帧），整轨经 2-pass linear `loudnorm` 标准化为 `-16.0 LUFS`（`TP ≤ -1.5 dBTP`），产出 `build/timing.json`、`audio/full_narration_master.wav` 与 `audio/full_narration.srt`。
-- **双 ASR 质检**：使用 `fun-asr-realtime` 与 `paraformer-realtime-v2` 双模型回听，检查误读与共同偏离，生成 `build/check/asr_report.md`。确认 `PASS` 后再渲染画面。
+- **ASR 质检**：默认使用 `qwen-audio-3.1-asr-flash`（Base64 16 kHz WAV 直传、无提示词）回听，计算逐字 CER 并定位错/漏/多字，结合同音字白名单生成 `build/check/asr_report.md`。确认 `PASS` 后再渲染画面。
 
 ---
 
