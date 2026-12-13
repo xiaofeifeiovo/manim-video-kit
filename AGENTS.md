@@ -2,6 +2,8 @@
 
 本工作区用于将数学、数学物理与机器学习/深度学习 Markdown 文档制作成可直接投稿至 B 站或 YouTube 的硬核科普动画视频及配套投稿素材。所有在本仓库中工作的 Agent 请遵守以下约定。
 
+> 完整的 6 阶段 Audio-First 视频制作流程与验收标准见 [`docs/workflow.md`](./docs/workflow.md)，制作视频时可先阅读参考；新建工程可使用 `bash scripts/new_project.sh`（基于 [`templates/manim_project/`](./templates/manim_project/)）。
+
 ---
 
 ## 1. 视频制作技术栈（优先 Manim 生态）
