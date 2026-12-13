@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube 投稿"
+  short_description: "准备科普视频投稿资料，预检成片并通过 vidIQ 上传及回查"
+  default_prompt: "使用 $youtube-publish 准备这期视频的 YouTube 投稿资料并预检，在提交前展示草稿。"

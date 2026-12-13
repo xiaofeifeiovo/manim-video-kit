@@ -1,0 +1,12 @@
+name: manim-video-kit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - manim=0.22.*
+  - ffmpeg>=7.0
+  - sox
+  - librsvg
+  - pip
+  - pip:
+      - -r requirements.txt

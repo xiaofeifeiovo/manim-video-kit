@@ -1,0 +1,21 @@
+slug: demo_explainer
+title: "示例科普视频：Audio-First Manim 模板"
+hud_prefix: "Explainer  /  01"
+topic_dir: "topics/demo_explainer"
+
+# Video & Audio specs
+fps: 30
+sample_rate: 48000
+
+# Qwen TTS Voiceover settings
+tts:
+  model: "qwen-audio-3.1-tts-plus"
+  voice: "xunanchuan_v3.1"
+  rate: 1.08
+  ch_lead: 0.40
+  ch_tail: 0.72
+
+# BGM mixing settings (leave track empty to pick randomly from repo bgm/)
+bgm:
+  track: ""
+  preset: "explainer"

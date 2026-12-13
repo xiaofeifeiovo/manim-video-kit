@@ -1,0 +1,12 @@
+# Core TTS / ASR / audio / packaging dependencies installed inside the Conda env
+dashscope>=2.1.5
+pydub>=0.25.1
+PyYAML>=6.0.1
+Pillow>=10.0.0
+numpy>=1.26.0
+scipy>=1.11.0
+srt>=3.5.3
+requests>=2.31.0
+
+# Optional fallback TTS for offline/keyless dry runs (not for final production)
+edge-tts>=7.0.0

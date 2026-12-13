@@ -1,0 +1,46 @@
+# Conda / Python virtual environments
+.conda/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local video builds, caches, and rendered media
+projects/*/audio/
+projects/*/build/
+projects/*/preview/
+projects/*/delivery/
+projects/*/review/
+**/media/
+**/__pycache__/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.zip
+*.log
+
+# Keep template & bgm directories tracked without media
+!bgm/.gitkeep
+!projects/.gitkeep
+
+# Secrets & local credentials (NEVER commit)
+.env
+.env.*
+*cookies*.json
+*api_key*
+*token*
+*secret*
+*credentials*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

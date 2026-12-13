@@ -1,0 +1,20 @@
+# Bilibili upload config example (validate with .claude/skills/bilibili-publish/scripts/validate_upload.py)
+limit: 3
+submit: App
+
+streamers:
+  "/abs/path/to/topics/demo_explainer/output/demo_explainer.mp4":
+    copyright: 1
+    no_reprint: 1
+    tid: 231
+    title: "示例标题：用 Audio-First 流水线精准制作数学科普动画"
+    tag: "数学科普,Manim,可视化,Python,科学科普"
+    cover: "/abs/path/to/topics/demo_explainer/output/cover.png"
+    dynamic: "新视频上线，欢迎讨论交流。"
+    is_only_self: 1
+    desc: |
+      用 1-2 句直白的话交代核心问题与直觉（通过 biliup 提交时总简介须 ≤ 245 字）。
+
+      时间轴：
+      00:00 开场：为什么要按语音节拍做动画
+      00:15 示例：公式推导与锚点同步
